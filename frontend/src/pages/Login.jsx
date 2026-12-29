@@ -52,7 +52,7 @@ export default function Login() {
               </span>
             </h2>
             <p className="text-xl text-gray-100 leading-relaxed">
-              ניהול לידים חכם ופשוט. שיפור הפרודוקטיביות של הצוות שלך בעזרת כלים מתקדמים.
+              לידים, לקוחות, הצעות מחיר ותזכורות במקום אחד, כדי לחזור לכל לקוח בזמן.
             </p>
           </div>
 
@@ -61,7 +61,7 @@ export default function Login() {
             {[
               { icon: "✨", title: "ניהול מקצועי", desc: "ארגון מלא של כל הלידים" },
               { icon: "📊", title: "ניתוח נתונים", desc: "דוחות ונתונים בזמן אמת" },
-              { icon: "🔒", title: "מאובטח לחלוטין", desc: "הצפנה מלאה של כל הנתונים" }
+              { icon: "🔒", title: "הנתונים שלכם", desc: "הלידים והלקוחות נשארים שלכם" }
             ].map((item, idx) => (
               <div key={idx} className="flex items-start space-x-4 group">
                 <div className="text-3xl mt-1 group-hover:scale-125 transition-transform duration-300">
@@ -213,6 +213,16 @@ export default function Login() {
                 </button>
               </div>
             </form>
+
+            <div className="text-center text-sm text-gray-500">
+              <Link to="/" className="font-medium hover:text-indigo-600 hover:underline">
+                ← חזרה לעמוד הבית
+              </Link>
+              <span className="mx-2">·</span>
+              <Link to="/terms" className="hover:text-indigo-600 hover:underline">תנאי שימוש</Link>
+              <span className="mx-2">·</span>
+              <Link to="/privacy" className="hover:text-indigo-600 hover:underline">מדיניות פרטיות</Link>
+            </div>
 
             {/* Login Link */}
             <div className="text-center">

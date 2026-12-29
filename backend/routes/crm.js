@@ -24,6 +24,11 @@ async function requireBillingAccess(req, res, next) {
       return res.status(404).json({ success: false, error: 'משתמש לא נמצא' });
     }
 
+    // Free launch: no subscription gate until billing enforcement is turned on.
+    if (process.env.BILLING_ENFORCEMENT_ENABLED !== 'true') {
+      return next();
+    }
+
     if (OWNER_USERNAMES.has(String(user.username || '').toLowerCase())) {
       return next();
     }

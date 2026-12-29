@@ -17,6 +17,7 @@ export default function Register() {
   const [localError, setLocalError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -56,6 +57,11 @@ export default function Register() {
       return;
     }
 
+    if (!acceptedTerms) {
+      setLocalError("כדי להירשם צריך לאשר את תנאי השימוש ומדיניות הפרטיות");
+      return;
+    }
+
     const success = await register(
       formData.username,
       formData.email,
@@ -91,16 +97,16 @@ export default function Register() {
               </span>
             </h2>
             <p className="text-xl text-gray-100 leading-relaxed">
-              קח חלק בעולם ניהול הלידים החכם. הצטרף לאלפים של עסקים שמשתמשים ב-MyServices CRM כדי להגדיל את ההכנסות שלהם.
+              כל הלידים, הלקוחות והתזכורות במקום אחד, כדי שלא תאבדו פנייה חמה בין וואטסאפ, אקסל והודעות.
             </p>
           </div>
 
           {/* Benefits */}
           <div className="space-y-4">
             {[
-              { icon: "🚀", title: "התחל בחינם", desc: "ללא כרטיס אשראי נדרש" },
+              { icon: "🚀", title: "כרגע חינם", desc: "בתקופת ההשקה, ללא כרטיס אשראי" },
               { icon: "⚡", title: "שימוש מיידי", desc: "בדקות ספורות בלבד" },
-              { icon: "🎯", title: "תמיכה מלאה", desc: "צוות עזרה תמיד זמין" }
+              { icon: "🎯", title: "עזרה אישית", desc: "אפשר לדבר איתי בוואטסאפ" }
             ].map((item, idx) => (
               <div key={idx} className="flex items-start space-x-4 group">
                 <div className="text-3xl mt-1 group-hover:scale-125 transition-transform duration-300">
@@ -144,8 +150,8 @@ export default function Register() {
               <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
                 הרשמה
               </h1>
-              <p className="text-gray-600 text-sm">הצטרף כעת והתחל לנהל את הלידים שלך</p>
-              <p className="text-indigo-600 text-xs font-semibold">✅ חינם לחלוטין — ללא כרטיס אשראי</p>
+              <p className="text-gray-600 text-sm">פתחו חשבון והתחילו לנהל את הלידים שלכם</p>
+              <p className="text-indigo-600 text-xs font-semibold">✅ כרגע חינם לחלוטין, ללא כרטיס אשראי</p>
             </div>
 
             {/* Form */}
@@ -258,6 +264,26 @@ export default function Register() {
                 </div>
               </div>
 
+              <label className="flex items-start gap-2 text-sm text-gray-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={(e) => setAcceptedTerms(e.target.checked)}
+                  className="mt-1 w-4 h-4 accent-indigo-600"
+                  disabled={loading}
+                />
+                <span>
+                  קראתי ואני מאשר/ת את{" "}
+                  <Link to="/terms" target="_blank" className="text-indigo-600 font-semibold hover:underline">
+                    תנאי השימוש
+                  </Link>{" "}
+                  ואת{" "}
+                  <Link to="/privacy" target="_blank" className="text-indigo-600 font-semibold hover:underline">
+                    מדיניות הפרטיות
+                  </Link>
+                </span>
+              </label>
+
               {/* Error Message */}
               {localError && (
                 <div role="alert" aria-live="assertive" className="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg text-sm animate-pulse">
@@ -299,11 +325,17 @@ export default function Register() {
               </p>
             </div>
 
+            <div className="text-center">
+              <Link to="/" className="text-sm text-gray-500 font-medium hover:text-indigo-600 hover:underline">
+                ← חזרה לעמוד הבית
+              </Link>
+            </div>
+
             {/* Security Notice */}
             <div className="text-center">
               <p className="text-xs text-gray-500 flex items-center justify-center space-x-1 space-x-reverse">
                 <span>🔒</span>
-                <span>כל הנתונים שלך מוצפנים ומאובטחים</span>
+                <span>הנתונים שלכם נשארים שלכם. פרטים במדיניות הפרטיות</span>
               </p>
             </div>
           </div>
