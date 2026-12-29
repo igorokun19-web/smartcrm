@@ -27,6 +27,8 @@ import Settings from "./pages/Settings";
 import Guide from "./pages/Guide";
 import About from "./pages/About";
 import Landing from "./pages/Landing";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
 import CommandCenter from "./pages/CommandCenter";
 import MyDay from "./pages/MyDay";
 import { LanguageProvider } from "./context/LanguageContext";
@@ -38,14 +40,16 @@ function AppContent() {
 
   const tracker = <AnalyticsTracker />;
 
-  // אם לא התחברת, הצג רק את Login
+  // מבקר שלא התחבר מגיע קודם לעמוד הבית, כדי להבין מה המוצר לפני הרשמה
   if (!isAuthenticated) {
     return (
       <>
         {tracker}
         <Routes>
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/" element={<Landing />} />
           <Route path="/home" element={<Landing />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -202,6 +206,8 @@ function AppContent() {
                     </ProtectedRoute>
                   }
                 />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/privacy" element={<Privacy />} />
                 <Route path="/login" element={<Navigate to="/dashboard" />} />
               </Routes>
             </div>

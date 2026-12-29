@@ -61,6 +61,7 @@ export default function ForgotPassword() {
     <div className="min-h-screen bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center p-4">
       <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
         <div className="text-center mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-indigo-600 mb-3">MyServices CRM</p>
           <div className="text-5xl mb-2">🔐</div>
           <h1 className="text-2xl font-bold text-gray-800 mb-2">
             איפוס סיסמה
@@ -120,8 +121,14 @@ export default function ForgotPassword() {
           </p>
         </div>
 
+        <div className="mt-4 text-center">
+          <Link to="/" className="text-sm text-gray-500 font-medium hover:text-blue-700 hover:underline">
+            ← חזרה לעמוד הבית
+          </Link>
+        </div>
+
         <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200 text-xs text-gray-600 text-center">
-          <p>🔒 הדוא״ל שלך מוגן ולא ישותף עם צד שלישי</p>
+          <p>🔒 הדוא״ל שלכם משמש רק לאיפוס הסיסמה ולא יימכר לצד שלישי</p>
         </div>
       </div>
     </div>

@@ -2,6 +2,9 @@ const db = require('../db');
 
 const VALUE_GATE_MIN_LEADS = Number(process.env.VALUE_GATE_MIN_LEADS || 5);
 const TRIAL_EXTENSION_DAYS = Number(process.env.TRIAL_EXTENSION_DAYS || 14);
+// Free launch: the product is free until demand is proven. Trial expiry is
+// only enforced when BILLING_ENFORCEMENT_ENABLED=true is set explicitly.
+const BILLING_ENFORCEMENT_ENABLED = process.env.BILLING_ENFORCEMENT_ENABLED === 'true';
 const OWNER_USERNAMES = new Set(
   (process.env.OWNER_USERNAMES || '')
     .split(',')
@@ -23,6 +26,10 @@ async function getLeadCountForUser(userId) {
 }
 
 async function processUserTrial(user) {
+  if (!BILLING_ENFORCEMENT_ENABLED) {
+    return { status: 'unchanged', reason: 'free_launch' };
+  }
+
   if (OWNER_USERNAMES.has(String(user.username || '').toLowerCase())) {
     if (user.subscription_status !== 'active') {
       await db.query(

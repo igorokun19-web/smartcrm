@@ -28,25 +28,39 @@ function EmailCapture() {
     }
   }
 
-  if (status === "done") return <p className="mt-5 text-sm text-emerald-300 font-semibold">✅ נרשמת! נעדכן אותך בחדשות.</p>;
+  if (status === "done") return <p className="mt-5 text-sm text-emerald-300 font-semibold">✅ תודה! נעדכן אתכם בחדשות על המערכת.</p>;
 
   return (
-    <form onSubmit={handleSubmit} className="mt-5 flex gap-2 max-w-sm">
-      <input
-        type="email"
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="האימייל שלך לעדכונים"
-        className="flex-1 rounded-lg px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none"
-        disabled={status === "loading"}
-      />
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-400 disabled:opacity-60 transition"
-      >
-        {status === "loading" ? "..." : "הרשמה"}
-      </button>
+    <form onSubmit={handleSubmit} className="mt-5 max-w-sm">
+      <div className="flex gap-2">
+        <input
+          type="email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          placeholder="כתובת הדוא״ל שלכם"
+          aria-label="כתובת דוא״ל לעדכונים"
+          className="flex-1 rounded-lg px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none"
+          disabled={status === "loading"}
+        />
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-400 disabled:opacity-60 transition"
+        >
+          {status === "loading" ? "..." : "קבלת עדכונים"}
+        </button>
+      </div>
+      <p className="mt-2 text-xs text-slate-300">
+        רק עדכונים על המערכת, בלי ספאם. אפשר להסיר את עצמכם בכל עת.{" "}
+        <a href="/privacy" className="underline underline-offset-2 hover:text-white">
+          מדיניות פרטיות
+        </a>
+      </p>
+      {status === "error" && (
+        <p className="mt-2 text-xs font-semibold text-red-300">
+          משהו השתבש בשליחה. נסו שוב, או דברו איתי בוואטסאפ.
+        </p>
+      )}
     </form>
   );
 }
@@ -96,28 +110,28 @@ export default function Landing() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-2 text-sm text-sky-800 shadow-sm ring-1 ring-sky-100">
               <MousePointerClick size={16} />
-              חינם לחלוטין — ללא כרטיס אשראי
+              כרגע חינם לחלוטין, ללא כרטיס אשראי
             </div>
             {userCount !== null && (
               <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm text-emerald-700 ring-1 ring-emerald-200">
                 <CheckCircle2 size={15} />
-                {userCount}+ בעלי עסקים כבר נרשמו
+                {userCount} בעלי עסקים כבר נרשמו
               </div>
             )}
             <h1 className="mt-6 max-w-3xl text-4xl font-black leading-tight text-slate-950 md:text-6xl">
               מפסיקים לאבד לידים בין וואטסאפ, אקסל והודעות.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
-              MyServices CRM מרכזת לידים, לקוחות ומעקב במקום אחד. פחות בלגן, פחות פניות שנופלות בין הכיסאות, ויותר סדר לצוות שמוכר ומשרת לקוחות.
+              MyServices CRM מרכזת לידים, לקוחות, הצעות מחיר ותזכורות במקום אחד. נבנתה במיוחד לחשמלאים, קבלנים, שיפוצניקים ונותני שירות שרוצים לחזור לכל לקוח בזמן, בלי פניות שנופלות בין הכיסאות.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <CtaLink href="/register">
-                התחל חינם ←
+                מתחילים חינם ←
               </CtaLink>
               <CtaLink href={whatsappHref} secondary>
                 <MessageCircle size={18} />
-                בקשת הדגמה
+                הדגמה בוואטסאפ
               </CtaLink>
             </div>
 
@@ -140,7 +154,7 @@ export default function Landing() {
             <div className="relative overflow-hidden rounded-[2rem] border border-white/60 bg-slate-950 p-6 text-white shadow-2xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.25em] text-emerald-300">Live Workflow</p>
+                  <p className="text-xs font-bold tracking-wide text-emerald-300">איך זה עובד</p>
                   <p className="mt-2 text-2xl font-bold">פחות כאב ראש, יותר שליטה</p>
                 </div>
                 <LayoutDashboard className="text-emerald-300" size={28} />
@@ -192,7 +206,7 @@ export default function Landing() {
               {
                 icon: <ShieldCheck className="text-sky-700" size={24} />,
                 title: "מוכן לצמיחה",
-                desc: "מתאים לשלב בדיקת עניין וגם לעסק שרוצה להתארגן נכון.",
+                desc: "מתאים לעסק קטן שרוצה להתארגן נכון מהיום הראשון, בלי מערכת כבדה ומסובכת.",
               },
             ].map((item) => (
               <article key={item.title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -223,7 +237,7 @@ export default function Landing() {
               <p className="text-sm font-bold uppercase tracking-[0.3em] text-emerald-300">קריאה לפעולה</p>
               <h2 className="mt-3 text-3xl font-black md:text-4xl">רוצים לראות אם זה מתאים לעסק שלכם?</h2>
               <p className="mt-4 text-base leading-8 text-slate-200">
-                שלחו הודעה, בקשו הדגמה, או התחילו משיחה קצרה. המטרה בשלב הזה היא לבדוק עניין מהר, בלי להעמיס מערכת מלאה ובלי להתחייב לשרת בתשלום.
+                בתקופת ההשקה המערכת חינם, בלי כרטיס אשראי ובלי התחייבות. אם בעתיד תהיה תוכנית בתשלום, נודיע מראש ולא יחויב דבר בלי אישורכם. רוצים לראות קודם איך זה עובד? דברו איתי בוואטסאפ ואראה לכם.
               </p>
               <EmailCapture />
             </div>
@@ -246,6 +260,38 @@ export default function Landing() {
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-slate-600 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="font-bold text-slate-900">MyServices CRM</p>
+            <p className="mt-1">ניהול לידים ולקוחות לבעלי מקצוע ולעסקים קטנים.</p>
+            {(contactEmail || whatsappNumber) && (
+              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                {contactEmail && (
+                  <a href={`mailto:${contactEmail}`} className="font-semibold text-sky-700 hover:underline">
+                    {contactEmail}
+                  </a>
+                )}
+                {whatsappNumber && (
+                  <a href={whatsappHref} className="font-semibold text-sky-700 hover:underline">
+                    וואטסאפ
+                  </a>
+                )}
+              </p>
+            )}
+          </div>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+            <a href="/register" className="hover:text-slate-900 hover:underline">מתחילים חינם</a>
+            <a href="/login" className="hover:text-slate-900 hover:underline">כניסה למערכת</a>
+            <a href="/terms" className="hover:text-slate-900 hover:underline">תנאי שימוש</a>
+            <a href="/privacy" className="hover:text-slate-900 hover:underline">מדיניות פרטיות</a>
+          </nav>
+        </div>
+        <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400">
+          © {new Date().getFullYear()} MyServices CRM. כל הזכויות שמורות.
+        </div>
+      </footer>
     </div>
   );
 }

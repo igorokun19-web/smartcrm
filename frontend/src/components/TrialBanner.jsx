@@ -14,6 +14,13 @@ export default function TrialBanner() {
     return null;
   }
 
+  // Free launch: the product is currently free, so no trial countdown or
+  // payment banner is shown. Set VITE_BILLING_ENFORCEMENT_ENABLED=true
+  // (together with the backend flag) when paid plans actually launch.
+  if (import.meta.env.VITE_BILLING_ENFORCEMENT_ENABLED !== "true") {
+    return null;
+  }
+
   const isHebrew = language === "he";
   const isRussian = language === "ru";
   const daysLeft = Number.isFinite(billing.daysLeft) ? billing.daysLeft : 0;
